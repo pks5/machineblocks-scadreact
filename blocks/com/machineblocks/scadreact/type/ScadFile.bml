@@ -1,0 +1,36 @@
+<srtype:ScadFile xmlns="http://blockml.org/bml"
+  xmlns:srtype="com.machineblocks.scadreact.type"
+  xmlns:type="org.blockml.bml.type">
+
+  <baseType>
+    type:StructType
+  </baseType>
+  <is>
+    A file placed into the renderer's virtual filesystem
+  </is>
+  <documentation>
+    <![CDATA[
+    A host-supplied file, for example a SCAD library used through `include` or `use`, a font,
+    an imported STL/SVG, or any other resource a model reads.
+
+    - `path` is the location inside the virtual filesystem. Relative paths are resolved against
+      the filesystem root `/`. Directory structure is preserved, so `include <lib/part.scad>`
+      and `include <../shared/x.scad>` resolve exactly as on disk.
+    - `content` is either text or binary data (TypeScript: `string | Uint8Array`).
+
+    The library never reads the host filesystem; every file must be supplied explicitly.
+    ]]>
+  </documentation>
+  <properties>
+    <path type="type:Text">
+      <documentation>
+        Virtual filesystem path. Relative paths resolve against `/`.
+      </documentation>
+    </path>
+    <content type="type:Text">
+      <documentation>
+        File content. TS: `string | Uint8Array`.
+      </documentation>
+    </content>
+  </properties>
+</srtype:ScadFile>

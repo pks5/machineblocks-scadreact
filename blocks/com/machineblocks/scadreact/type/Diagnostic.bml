@@ -1,0 +1,44 @@
+<srtype:Diagnostic xmlns="http://blockml.org/bml"
+  xmlns:srtype="com.machineblocks.scadreact.type"
+  xmlns:type="org.blockml.bml.type">
+
+  <baseType>
+    type:StructType
+  </baseType>
+  <is>
+    A structured message produced while rendering a model
+  </is>
+  <documentation>
+    <![CDATA[
+    A compiler or renderer message, derived from the renderer's console output.
+
+    For the OpenSCAD renderer, lines starting with `ERROR:` become `error`, lines starting with
+    `WARNING:` or `DEPRECATED:` become `warning`. When the message names a source location
+    (`in file <path>, line <n>`), `file` and `line` are filled in. Library-level problems
+    (unknown parameter set, missing output, non-3D result) are reported as `error` diagnostics
+    without a location.
+    ]]>
+  </documentation>
+  <properties>
+    <severity type="srtype:DiagnosticSeverity">
+      <documentation>
+        Severity of the message.
+      </documentation>
+    </severity>
+    <message type="type:Text">
+      <documentation>
+        Human-readable message without the severity prefix and location suffix.
+      </documentation>
+    </message>
+    <file type="type:Text">
+      <documentation>
+        Virtual filesystem path of the source file the message refers to. (optional)
+      </documentation>
+    </file>
+    <line type="type:Integer">
+      <documentation>
+        1-based line number in `file`. (optional)
+      </documentation>
+    </line>
+  </properties>
+</srtype:Diagnostic>

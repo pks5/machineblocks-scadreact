@@ -1,0 +1,49 @@
+<srtype:MeshModel xmlns="http://blockml.org/bml"
+  xmlns:srtype="com.machineblocks.scadreact.type"
+  xmlns:type="org.blockml.bml.type">
+
+  <baseType>
+    type:StructType
+  </baseType>
+  <is>
+    A renderer-independent triangle mesh for display
+  </is>
+  <documentation>
+    The geometry exchanged between a renderer and the `ModelViewer`. It is deliberately
+    independent of OpenSCAD so that geometry from any other source can be displayed.
+
+    - Coordinates use a right-handed, Z-up system (the OpenSCAD convention), in model units.
+    - `positions` holds non-indexed triangles when `indices` is absent: 9 floats per triangle.
+    - `indices`, when present, indexes into `positions` (3 per triangle).
+    - `colors`, when present, holds one RGBA color per vertex (4 floats in 0..1, sRGB color
+      space, as in CSS and OpenSCAD), parallel to `positions`. Without `colors` the viewer
+      applies its own default color.
+    - `normals`, when present, holds one normal per vertex. Without `normals` the viewer
+      computes them.
+
+    TS: typed arrays (`Float32Array` / `Uint32Array`) so data can be transferred from a worker
+    without copying. `parseOff` and `parseStl` convert standard files into this shape.
+  </documentation>
+  <properties>
+    <positions type="type:Float[]">
+      <documentation>
+        Vertex positions, xyz per vertex. TS: `Float32Array`.
+      </documentation>
+    </positions>
+    <indices type="type:Integer[]">
+      <documentation>
+        Triangle vertex indices. TS: `Uint32Array`. (optional)
+      </documentation>
+    </indices>
+    <colors type="type:Float[]">
+      <documentation>
+        Per-vertex RGBA colors in 0..1. TS: `Float32Array`. (optional)
+      </documentation>
+    </colors>
+    <normals type="type:Float[]">
+      <documentation>
+        Per-vertex normals. TS: `Float32Array`. (optional)
+      </documentation>
+    </normals>
+  </properties>
+</srtype:MeshModel>

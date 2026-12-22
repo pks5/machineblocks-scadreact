@@ -1,0 +1,57 @@
+{
+  "name": "@machineblocks/scad-react",
+  "version": "0.1.0",
+  "description": "React components for rendering OpenSCAD models in the browser and in VS Code webviews",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./openscad": {
+      "types": "./dist/openscad/index.d.ts",
+      "import": "./dist/openscad.js"
+    }
+  },
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "dev": "vite --config demo/vite.config.ts",
+    "demo:build": "vite build --config demo/vite.config.ts",
+    "fetch-openscad": "node scripts/fetch-openscad.mjs"
+  },
+  "blockml": {
+    "library": "./blocks/com/machineblocks/scadreact/Library.bml"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "three": ">=0.160"
+  },
+  "devDependencies": {
+    "@blockml/cli": "^0.9.21",
+    "@blockml/core": "^1.4.7",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "fflate": "^0.8.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^6.4.6",
+    "vitest": "^4.1.12"
+  }
+}

@@ -1,0 +1,128 @@
+<srcomp:ScadPreview xmlns="http://blockml.org/bml"
+  xmlns:srcomp="com.machineblocks.scadreact.component"
+  xmlns:srtype="com.machineblocks.scadreact.type"
+  xmlns:core="org.blockml.bml.core"
+  xmlns:cap="org.blockml.bml.capability"
+  xmlns:type="org.blockml.bml.type">
+
+  <baseType>
+    core:Block
+  </baseType>
+  <is>
+    A React component that renders SCAD source with a ScadRenderer and shows it in a ModelViewer
+  </is>
+  <isnot>
+    An editor, a Customizer, or a preset manager
+  </isnot>
+  <documentation>
+    <![CDATA[
+    `<ScadPreview renderer={...} source={scad} presetFile={json} presetName="Brick2x4" />`
+
+    ## Renderer ownership
+
+    `renderer` is either a `ScadRenderer` instance or a factory `() => ScadRenderer`.
+
+    - Instance: owned by the host; shared instances serialize their renders.
+    - Factory: called once per mounted component; the component disposes the renderer on
+      unmount (React Strict Mode safe).
+
+    ## Rendering
+
+    - The request inputs (`source`, `mainPath`, `files`, `presetFile`, `presetName`,
+      `defines`, `preview`) are compared by value. A change schedules a render after
+      `debounceMs`.
+    - At most one render runs at a time. Inputs that change while a render runs are coalesced:
+      only the newest pending inputs are rendered once the running render finishes, so
+      continuous input (for example a dragged slider) still produces visible progress.
+    - Results are applied in request order only: a result is displayed only if no result of a
+      newer request is already displayed, so an outdated result can never replace a newer one.
+      A failure is reported only if no newer inputs are pending.
+    - Unmounting or replacing the renderer aborts the running render.
+    - On failure, the last successful model stays visible; the error is reported via
+      `onError`. Aborts are not errors.
+    - The viewer camera is preserved across model updates.
+
+    ## Presentation
+
+    The component draws only the 3D view. Status, errors and logs are reported through
+    callbacks; the host owns every other piece of UI. `children` are rendered as an overlay
+    on top of the view for host-provided indicators.
+    ]]>
+  </documentation>
+  <properties>
+    <renderer type="type:Text">
+      <documentation>
+        TS: `ScadRenderer | (() => ScadRenderer)`. Required.
+      </documentation>
+    </renderer>
+    <source type="type:Text">
+      <documentation>
+        SCAD source of the main file. An empty or whitespace-only source clears the view.
+      </documentation>
+    </source>
+    <mainPath type="type:Text">
+      <documentation>
+        See `RenderRequest.mainPath`. (optional)
+      </documentation>
+    </mainPath>
+    <files type="srtype:ScadFile[]">
+      <documentation>
+        See `RenderRequest.files`. (optional)
+      </documentation>
+    </files>
+    <presetFile type="type:Text">
+      <documentation>
+        See `RenderRequest.presetFile`. (optional)
+      </documentation>
+    </presetFile>
+    <presetName type="type:Text">
+      <documentation>
+        See `RenderRequest.presetName`. (optional)
+      </documentation>
+    </presetName>
+    <defines type="type:Text">
+      <documentation>
+        See `RenderRequest.defines`. (optional)
+      </documentation>
+    </defines>
+    <preview type="type:Boolean">
+      <documentation>
+        See `RenderRequest.preview`. (optional)
+      </documentation>
+    </preview>
+    <debounceMs type="type:Integer">
+      <value>300</value>
+      <documentation>
+        Delay between the last input change and the start of a render.
+      </documentation>
+    </debounceMs>
+    <viewerProps type="type:Text">
+      <documentation>
+        Props forwarded to the inner `ModelViewer` (except `model`). (optional)
+      </documentation>
+    </viewerProps>
+  </properties>
+  <capabilities>
+    <onRenderStart type="cap:Outbound" outputType="srtype:RenderRequest">
+      <documentation>
+        A render started for the given request.
+      </documentation>
+    </onRenderStart>
+    <onRenderComplete type="cap:Outbound" outputType="srtype:RenderResult">
+      <documentation>
+        A render succeeded and its model is now displayed. Not called for outdated results.
+      </documentation>
+    </onRenderComplete>
+    <onError type="cap:Outbound" outputType="type:Text">
+      <documentation>
+        The render of the newest inputs failed. TS: receives a `ScadRenderError` (see
+        `com.machineblocks.scadreact.exception.RenderFailed`).
+      </documentation>
+    </onError>
+    <onStatusChange type="cap:Outbound" outputType="type:Text">
+      <documentation>
+        TS: `'idle' | 'rendering' | 'success' | 'error'`.
+      </documentation>
+    </onStatusChange>
+  </capabilities>
+</srcomp:ScadPreview>

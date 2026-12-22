@@ -1,0 +1,8 @@
+node_modules
+dist
+demo/dist
+.blockml
+*.tgz
+.DS_Store
+# GPL OpenSCAD runtime, fetched by `npm run fetch-openscad`; never committed or published.
+demo/public/openscad-runtime

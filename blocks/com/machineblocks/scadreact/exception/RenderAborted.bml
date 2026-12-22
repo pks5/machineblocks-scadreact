@@ -1,0 +1,16 @@
+<srex:RenderAborted xmlns="http://blockml.org/bml"
+  xmlns:srex="com.machineblocks.scadreact.exception"
+  xmlns:core="org.blockml.bml.core">
+
+  <baseType>
+    core:Exception
+  </baseType>
+  <is>
+    A render cancelled before completion
+  </is>
+  <documentation>
+    Raised when a render is cancelled through its abort signal or because the renderer was
+    disposed. Not an error condition for the host; `ScadPreview` never reports it through
+    `onError`. TS: a `DOMException` with `name === 'AbortError'`.
+  </documentation>
+</srex:RenderAborted>

@@ -1,0 +1,75 @@
+<wasm:LicensingBoundary xmlns="http://blockml.org/bml"
+  xmlns:wasm="com.machineblocks.scad.renderer.wasm"
+  xmlns:core="org.blockml.bml.core">
+
+  <baseType>
+    core:Documentation
+  </baseType>
+  <is>
+    The licensing boundary between this MIT package and the GPL OpenSCAD runtime
+  </is>
+  <summary>
+    The package contains only independently written MIT code. The GPL OpenSCAD WebAssembly build is
+    never bundled, copied, or modified; hosts supply it by URL and the engine communicates with it
+    only through files, command-line arguments, and console output.
+  </summary>
+  <documentation>
+    <![CDATA[
+    ## Rules
+
+    1. `@machineblocks/scad-renderer-wasm`, `@machineblocks/scad-renderer` and
+       `@machineblocks/scad-react` are licensed under MIT and contain only code written for this
+       project. The OpenSCAD Playground served as a functional reference only; no Playground
+       source was copied or adapted.
+    2. The OpenSCAD runtime files `openscad.js` and `openscad.wasm` are never part of any package,
+       never bundled into library output, and never modified. Hosts obtain the official build and
+       pass its URLs to `createOpenScadWasmRenderer`.
+    3. Communication with the runtime is restricted to the command-line interface: files in a
+       fresh in-memory filesystem, command-line arguments, exported files, stdout/stderr, exit code.
+    4. Only this package loads the runtime. `@machineblocks/scad-react` and the renderer contract
+       do not depend on this package; hosts that use another engine never load the runtime.
+
+    This boundary is an engineering decision, not legal advice; it should be confirmed by legal
+    review before publication.
+
+    ## The OpenSCAD WebAssembly build
+
+    Pinned reference build: `OpenSCAD-2025.03.25.wasm24456-WebAssembly-web.zip` from
+    `https://files.openscad.org/playground/`, containing exactly `openscad.js` (Emscripten loader)
+    and `openscad.wasm`.
+
+    | Component | License |
+    |---|---|
+    | OpenSCAD | GPL-2.0-or-later with CGAL linking exception |
+    | CGAL | GPL-3.0-or-later (some headers LGPL-3.0-or-later) |
+    | GMP | LGPL-3.0 or GPL-2.0 |
+    | MPFR | LGPL-3.0-or-later |
+    | glib2 | LGPL-2.1-or-later |
+    | Manifold | Apache-2.0 |
+    | Eigen | MPL-2.0 |
+    | Boost | BSL-1.0 |
+    | freetype2 | FTL or GPL-2.0 |
+    | HarfBuzz | Old MIT |
+    | fontconfig | MIT-style |
+    | libzip, double-conversion, Flex | BSD-style |
+    | Bison-generated parser | GPL-3.0-or-later with Bison exception |
+    | `openscad.js` | Emscripten runtime (MIT / University of Illinois NCSA), distributed as part of the build |
+
+    Because of CGAL, the combined binary is effectively distributed under GPL-3.0.
+
+    ## Obligations of hosts that distribute the runtime
+
+    These apply to whoever serves or ships `openscad.js` / `openscad.wasm` (a website, a VS Code
+    extension package), not to this library:
+
+    - Provide the GPL-3.0 license text and the notices of the components above.
+    - Make the Corresponding Source available: the OpenSCAD sources at the build's revision, its
+      WebAssembly build scripts, and the dependency sources, or a written offer, or (GPL-3.0
+      section 6d) access to an equivalent copy at a designated location that stays available.
+    - Do not modify the binaries if the boundary above is to hold.
+
+    Fonts (for example Liberation or Noto, both OFL-1.1) are not part of the binary; hosts that
+    supply fonts through `baseFiles` follow the fonts' own licenses.
+    ]]>
+  </documentation>
+</wasm:LicensingBoundary>

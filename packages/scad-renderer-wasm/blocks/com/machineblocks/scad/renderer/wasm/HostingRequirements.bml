@@ -1,0 +1,60 @@
+<wasm:HostingRequirements xmlns="http://blockml.org/bml"
+  xmlns:wasm="com.machineblocks.scad.renderer.wasm"
+  xmlns:core="org.blockml.bml.core">
+
+  <baseType>
+    core:Documentation
+  </baseType>
+  <is>
+    What a hosting application must provide to use the OpenSCAD WebAssembly renderer
+  </is>
+  <summary>
+    Hosts serve the OpenSCAD runtime files, pass their URLs, and allow WebAssembly compilation and
+    blob workers in their Content Security Policy. The same code runs in browsers and VS Code
+    webviews.
+  </summary>
+  <documentation>
+    <![CDATA[
+    ## Resource loading
+
+    The engine resolves no resource by itself. The only external resources are the two OpenSCAD
+    runtime files, passed explicitly:
+
+    ```ts
+    createOpenScadWasmRenderer({ scriptUrl, wasmUrl, baseFiles })
+    ```
+
+    - Browser application: URLs of the files served by the application (any path, any origin
+      reachable by `fetch`).
+    - VS Code webview: URIs produced by `webview.asWebviewUri(...)` for files shipped with the
+      extension; the files' folder must be listed in `localResourceRoots`.
+
+    Both files are fetched on the main thread with `fetch`. The worker performs no network
+    access: it receives the loader as text (loaded through a `blob:` URL) and the compiled
+    `WebAssembly.Module`. This avoids cross-origin worker restrictions in webviews.
+
+    The engine's own worker code is embedded in the JavaScript bundle and started from a
+    `blob:` URL as a module worker, so bundlers need no worker or asset configuration.
+
+    ## Content Security Policy
+
+    | Directive | Required value | Reason |
+    |---|---|---|
+    | `script-src` | `'wasm-unsafe-eval'` | Compile `openscad.wasm` |
+    | `script-src` / `worker-src` | `blob:` | Start the worker and load the OpenSCAD loader inside it |
+    | `connect-src` | origin of `scriptUrl` and `wasmUrl` | Fetch the runtime files |
+
+    ## Files and fonts
+
+    The host supplies every file a model reads (`files` per render, `baseFiles` per renderer).
+    `text()` needs fonts: provide font files plus a `fonts.conf` through `baseFiles`, for example
+    under `/fonts/`.
+
+    ## Limits
+
+    - Each renderer instance owns one worker; renders of one instance are sequential.
+    - The WebAssembly build is single-threaded; complex CGAL renders can take long.
+    - No render progress; a running render can only be cancelled as a whole.
+    ]]>
+  </documentation>
+</wasm:HostingRequirements>

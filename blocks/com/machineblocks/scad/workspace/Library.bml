@@ -1,0 +1,38 @@
+<workspace:Library xmlns="http://blockml.org/bml"
+  xmlns:workspace="com.machineblocks.scad.workspace"
+  xmlns:renderer="com.machineblocks.scad.renderer"
+  xmlns:react="com.machineblocks.scad.react"
+  xmlns:wasm="com.machineblocks.scad.renderer.wasm"
+  xmlns:blockml="org.blockml.bml"
+  xmlns:core="org.blockml.bml.core">
+
+  <baseType>
+    core:BlockLibrary
+  </baseType>
+  <is>
+    The SCAD React monorepo workspace library catalog
+  </is>
+  <version>
+    0.1.0
+  </version>
+  <documentation>
+    Catalog of the SCAD React workspace. Links the package libraries (workspace → packages only);
+    package libraries must not depend back on this library. Membership is the nearest Library.bml
+    at the same package level or above; search stops one level below the source folder.
+  </documentation>
+  <aggregations>
+    <readMe override="true">
+      <composition>
+        <workspace:README />
+      </composition>
+    </readMe>
+    <dependencies override="true">
+      <composition>
+        <blockml:Library />
+        <renderer:Library />
+        <react:Library />
+        <wasm:Library />
+      </composition>
+    </dependencies>
+  </aggregations>
+</workspace:Library>

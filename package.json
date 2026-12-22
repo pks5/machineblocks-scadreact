@@ -1,42 +1,30 @@
 {
-  "name": "@machineblocks/scad-react",
+  "name": "machineblocks-scad-workspace",
   "version": "0.1.0",
-  "description": "React components for rendering OpenSCAD models in the browser and in VS Code webviews",
+  "private": true,
+  "description": "Workspace for the @machineblocks/scad-* packages: OpenSCAD previews for React",
   "license": "MIT",
   "type": "module",
   "engines": {
     "node": ">=20"
   },
-  "files": [
-    "dist",
-    "LICENSE",
-    "README.md"
+  "workspaces": [
+    "packages/scad-renderer",
+    "packages/scad-renderer-wasm",
+    "packages/scad-react"
   ],
-  "sideEffects": false,
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
-    },
-    "./openscad": {
-      "types": "./dist/openscad/index.d.ts",
-      "import": "./dist/openscad.js"
-    }
-  },
   "scripts": {
-    "build": "vite build && tsc -p tsconfig.build.json",
+    "build": "npm run build --workspaces",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "validate": "blockml validate",
+    "pack": "npm pack --workspaces --pack-destination .",
     "dev": "vite --config demo/vite.config.ts",
     "demo:build": "vite build --config demo/vite.config.ts",
     "fetch-openscad": "node scripts/fetch-openscad.mjs"
   },
   "blockml": {
-    "library": "./blocks/com/machineblocks/scadreact/Library.bml"
-  },
-  "peerDependencies": {
-    "react": ">=18",
-    "three": ">=0.160"
+    "library": "./blocks/com/machineblocks/scad/workspace/Library.bml"
   },
   "devDependencies": {
     "@blockml/cli": "^0.9.21",

@@ -1,0 +1,35 @@
+<rex:RenderFailed xmlns="http://blockml.org/bml"
+  xmlns:rex="com.machineblocks.scad.renderer.exception"
+  xmlns:rtype="com.machineblocks.scad.renderer.type"
+  xmlns:core="org.blockml.bml.core">
+
+  <baseType>
+    core:Exception
+  </baseType>
+  <is>
+    A render that could not produce geometry
+  </is>
+  <documentation>
+    Raised when a render fails, for example because of:
+
+    - invalid SCAD source or a missing include,
+    - an unknown parameter set,
+    - a non-3D or empty result,
+    - a runtime failure of the engine itself.
+
+    Carries the diagnostics and the complete console output so the host can present them.
+    TS: `ScadRenderError` with `name === 'ScadRenderError'`.
+  </documentation>
+  <properties>
+    <diagnostics type="rtype:Diagnostic[]">
+      <documentation>
+        Structured messages; contains at least one `error`.
+      </documentation>
+    </diagnostics>
+    <log type="rtype:LogEntry[]">
+      <documentation>
+        Complete console output of the run (empty if the engine failed before running).
+      </documentation>
+    </log>
+  </properties>
+</rex:RenderFailed>

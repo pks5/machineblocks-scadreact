@@ -1,0 +1,23 @@
+<rtype:DiagnosticSeverity xmlns="http://blockml.org/bml"
+  xmlns:rtype="com.machineblocks.scad.renderer.type"
+  xmlns:type="org.blockml.bml.type">
+
+  <baseType>
+    type:EnumType
+  </baseType>
+  <is>
+    The severity of a render diagnostic
+  </is>
+  <documentation>
+    Severity of a `Diagnostic`. TS: `'error' | 'warning' | 'info'`.
+  </documentation>
+  <aggregations>
+    <values override="true">
+      <composition>
+        <rtype:DiagnosticSeverity bml:id="error" xmlns:bml="org.blockml.bml.annotation.BmlAnnotation" />
+        <rtype:DiagnosticSeverity bml:id="warning" xmlns:bml="org.blockml.bml.annotation.BmlAnnotation" />
+        <rtype:DiagnosticSeverity bml:id="info" xmlns:bml="org.blockml.bml.annotation.BmlAnnotation" />
+      </composition>
+    </values>
+  </aggregations>
+</rtype:DiagnosticSeverity>

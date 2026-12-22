@@ -1,0 +1,36 @@
+<wasm:Library xmlns="http://blockml.org/bml"
+  xmlns:wasm="com.machineblocks.scad.renderer.wasm"
+  xmlns:renderer="com.machineblocks.scad.renderer"
+  xmlns:blockml="org.blockml.bml"
+  xmlns:core="org.blockml.bml.core">
+
+  <baseType>
+    core:BlockLibrary
+  </baseType>
+  <is>
+    The OpenSCAD WebAssembly renderer library catalog
+  </is>
+  <version>
+    0.1.0
+  </version>
+  <documentation>
+    Library of `@machineblocks/scad-renderer-wasm`: a `ScadRenderer` that runs the host-supplied
+    official OpenSCAD WebAssembly build in a Web Worker, in browsers and VS Code webviews.
+
+    Membership is the nearest Library.bml at the same package level or above; search stops one
+    level below the source folder.
+  </documentation>
+  <aggregations>
+    <readMe override="true">
+      <composition>
+        <wasm:README />
+      </composition>
+    </readMe>
+    <dependencies override="true">
+      <composition>
+        <blockml:Library />
+        <renderer:Library />
+      </composition>
+    </dependencies>
+  </aggregations>
+</wasm:Library>

@@ -1,0 +1,44 @@
+<renderer:README xmlns="http://blockml.org/bml"
+  xmlns:renderer="com.machineblocks.scad.renderer"
+  xmlns:core="org.blockml.bml.core">
+
+  <baseType>
+    core:ReadMe
+  </baseType>
+  <is>
+    Reading entry for the SCAD renderer contract library
+  </is>
+  <documentation>
+    <![CDATA[
+    `@machineblocks/scad-renderer` defines what a SCAD rendering engine is, independent of where
+    it runs (browser worker, native process, remote service) and of how results are displayed.
+
+    ## Contents
+
+    - `ScadRenderer` — the interchangeable engine contract.
+    - `type.*` — value types: `RenderRequest`, `RenderResult`, `ScadFile`, `MeshModel`,
+      `Diagnostic`, `DiagnosticSeverity`, `LogEntry`.
+    - `exception.*` — `RenderFailed`, `RenderAborted`.
+    - `OpenScadInvocation` — how a `RenderRequest` maps to an OpenSCAD command line and how its
+      console output maps to diagnostics. Shared by every engine that runs OpenSCAD itself
+      (TS subpath `@machineblocks/scad-renderer/cli`).
+
+    TS also provides `parseOff` and `parseStl` to turn standard mesh files into a `MeshModel`.
+
+    The package runs in browsers, workers and Node.js; it has no runtime dependencies.
+
+    ## Engines and consumers
+
+    - `com.machineblocks.scad.renderer.wasm` — engine running the OpenSCAD WebAssembly build.
+    - `com.machineblocks.scad.react` — React components consuming any `ScadRenderer`.
+    ]]>
+  </documentation>
+  <references>
+    <see type="renderer:ScadRenderer" relation="ReadFirst">
+      The engine contract.
+    </see>
+    <see type="renderer:OpenScadInvocation" relation="ReadNext">
+      OpenSCAD command-line semantics shared by OpenSCAD engines.
+    </see>
+  </references>
+</renderer:README>

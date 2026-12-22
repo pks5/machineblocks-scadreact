@@ -1,0 +1,41 @@
+<react:HostingRequirements xmlns="http://blockml.org/bml"
+  xmlns:react="com.machineblocks.scad.react"
+  xmlns:core="org.blockml.bml.core">
+
+  <baseType>
+    core:Documentation
+  </baseType>
+  <is>
+    What a hosting application must provide to embed the React components
+  </is>
+  <summary>
+    Hosts give the components a sized parent element and install React and three.js. The
+    components need no CSP entries of their own; engine requirements are documented by each
+    engine.
+  </summary>
+  <documentation>
+    <![CDATA[
+    ## Dependencies
+
+    `react` (18 or newer) and `three` (0.160 or newer) are peer dependencies. The engine is a
+    separate package chosen by the host.
+
+    ## Layout and styling
+
+    - Components fill their parent element; the host gives the parent a size.
+    - No global CSS is injected and no element IDs are used; any number of instances coexist.
+    - Only element `style` attributes are set through the DOM API, which CSP `style-src` does
+      not restrict.
+
+    ## Content Security Policy
+
+    The components themselves need no CSP entries (WebGL needs none). The engine's requirements
+    apply in addition, for example
+    `com.machineblocks.scad.renderer.wasm.HostingRequirements`.
+
+    ## Limits
+
+    - Each `ModelViewer` owns one WebGL context; browsers limit concurrent contexts (typically 16).
+    ]]>
+  </documentation>
+</react:HostingRequirements>

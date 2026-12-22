@@ -1,0 +1,35 @@
+<workspace:README xmlns="http://blockml.org/bml"
+  xmlns:workspace="com.machineblocks.scad.workspace"
+  xmlns:core="org.blockml.bml.core">
+
+  <baseType>
+    core:ReadMe
+  </baseType>
+  <is>
+    Reading entry for the SCAD React workspace
+  </is>
+  <documentation>
+    <![CDATA[
+    Render OpenSCAD source code to an interactive 3D view in React applications and VS Code
+    webviews, without a server or iframes. The workspace consists of independently published
+    packages under `packages/`:
+
+    | Package | Library | Role |
+    |---|---|---|
+    | `@machineblocks/scad-renderer` | `com.machineblocks.scad.renderer` | Engine contract, types, mesh parsers, OpenSCAD command-line semantics |
+    | `@machineblocks/scad-react` | `com.machineblocks.scad.react` | `ModelViewer`, `ScadPreview` |
+    | `@machineblocks/scad-renderer-wasm` | `com.machineblocks.scad.renderer.wasm` | Engine running the OpenSCAD WebAssembly build |
+
+    Dependencies point towards the contract only: `scad-react` and `scad-renderer-wasm` depend on
+    `scad-renderer`, never on each other. Further engines (for example a native OpenSCAD process
+    or a remote service) are added as additional packages implementing
+    `com.machineblocks.scad.renderer.ScadRenderer`.
+
+    ## Companions
+
+    Each package's TypeScript under `packages/*/src` implements its library. `demo/` is a
+    development-only application using all packages; `scripts/fetch-openscad.mjs` downloads the
+    OpenSCAD runtime for the demo and the integration tests.
+    ]]>
+  </documentation>
+</workspace:README>

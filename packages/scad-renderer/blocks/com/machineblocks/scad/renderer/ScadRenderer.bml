@@ -1,0 +1,52 @@
+<renderer:ScadRenderer xmlns="http://blockml.org/bml"
+  xmlns:renderer="com.machineblocks.scad.renderer"
+  xmlns:rtype="com.machineblocks.scad.renderer.type"
+  xmlns:rex="com.machineblocks.scad.renderer.exception"
+  xmlns:core="org.blockml.bml.core"
+  xmlns:cap="org.blockml.bml.capability">
+
+  <baseType>
+    core:Block
+  </baseType>
+  <is>
+    The interchangeable engine that turns SCAD source into a mesh
+  </is>
+  <isnot>
+    A React component or a viewer
+  </isnot>
+  <documentation>
+    The generic rendering interface. Consumers such as `ScadPreview` depend only on this
+    contract, never on a concrete engine, so engines are interchangeable and ship as separate
+    packages: `com.machineblocks.scad.renderer.wasm.OpenScadWasmRenderer` runs OpenSCAD in a Web
+    Worker; other engines may run a native OpenSCAD process (for example in a VS Code extension
+    host) or forward requests to a remote service.
+
+    Contract:
+
+    - Renders never block the caller's thread for the duration of the computation.
+    - Requests of one instance are processed one at a time, in call order.
+    - Aborting a request rejects it with `RenderAborted`; a running computation is stopped.
+    - After `dispose`, pending and running requests reject with `RenderAborted` and further
+      `render` calls fail. Implementations release all workers, processes and memory.
+    - Implementations hold no global state; any number of instances may coexist.
+  </documentation>
+  <abstract>
+    true
+  </abstract>
+  <capabilities>
+    <render type="cap:Transformation" inputType="rtype:RenderRequest" outputType="rtype:RenderResult">
+      <documentation>
+        Renders one request. TS: `render(request, { signal? }): Promise&lt;RenderResult&gt;`.
+      </documentation>
+      <throws>
+        <rex:RenderFailed />
+        <rex:RenderAborted />
+      </throws>
+    </render>
+    <dispose type="cap:Action">
+      <documentation>
+        Cancels all work and releases all resources. Idempotent.
+      </documentation>
+    </dispose>
+  </capabilities>
+</renderer:ScadRenderer>

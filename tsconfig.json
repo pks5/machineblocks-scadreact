@@ -11,7 +11,13 @@
     "isolatedModules": true,
     "verbatimModuleSyntax": true,
     "skipLibCheck": true,
-    "types": ["node"]
+    "types": ["node"],
+    "paths": {
+      "@machineblocks/scad-renderer": ["./packages/scad-renderer/src/index.ts"],
+      "@machineblocks/scad-renderer/cli": ["./packages/scad-renderer/src/cli/index.ts"],
+      "@machineblocks/scad-renderer-wasm": ["./packages/scad-renderer-wasm/src/index.ts"],
+      "@machineblocks/scad-react": ["./packages/scad-react/src/index.ts"]
+    }
   },
-  "include": ["src", "test", "demo", "vite.config.ts"]
+  "include": ["packages/*/src", "packages/*/test", "packages/*/vite.config.ts", "demo", "*.ts"]
 }

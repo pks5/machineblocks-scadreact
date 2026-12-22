@@ -1,0 +1,36 @@
+<react:Library xmlns="http://blockml.org/bml"
+  xmlns:react="com.machineblocks.scad.react"
+  xmlns:renderer="com.machineblocks.scad.renderer"
+  xmlns:blockml="org.blockml.bml"
+  xmlns:core="org.blockml.bml.core">
+
+  <baseType>
+    core:BlockLibrary
+  </baseType>
+  <is>
+    The SCAD React components library catalog
+  </is>
+  <version>
+    0.1.0
+  </version>
+  <documentation>
+    Library of `@machineblocks/scad-react`: React components that display meshes and render SCAD
+    source through any `ScadRenderer`. Depends on the renderer contract only, never on an engine.
+
+    Membership is the nearest Library.bml at the same package level or above; search stops one
+    level below the source folder.
+  </documentation>
+  <aggregations>
+    <readMe override="true">
+      <composition>
+        <react:README />
+      </composition>
+    </readMe>
+    <dependencies override="true">
+      <composition>
+        <blockml:Library />
+        <renderer:Library />
+      </composition>
+    </dependencies>
+  </aggregations>
+</react:Library>

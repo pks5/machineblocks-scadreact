@@ -1,0 +1,41 @@
+{
+  "name": "@machineblocks/scad-renderer",
+  "version": "0.1.0",
+  "description": "Engine-independent contract, types and mesh parsers for rendering OpenSCAD source",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "dist",
+    "blocks",
+    "LICENSE",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./cli": {
+      "types": "./dist/cli/index.d.ts",
+      "import": "./dist/cli.js"
+    }
+  },
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json"
+  },
+  "blockml": {
+    "library": "./blocks/com/machineblocks/scad/renderer/Library.bml"
+  },
+  "peerDependencies": {
+    "@blockml/core": "^1.4.7"
+  },
+  "peerDependenciesMeta": {
+    "@blockml/core": {
+      "optional": true
+    }
+  }
+}

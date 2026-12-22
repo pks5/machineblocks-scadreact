@@ -1,4 +1,4 @@
-import { createOpenScadWasmRenderer } from '@machineblocks/scad-react/openscad';
+import { createOpenScadWasmRenderer } from '@machineblocks/scad-renderer-wasm';
 
 const runtimeBase = `${import.meta.env.BASE_URL}openscad-runtime/`;
 

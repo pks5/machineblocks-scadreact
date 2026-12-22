@@ -1,0 +1,31 @@
+<wasm:README xmlns="http://blockml.org/bml"
+  xmlns:wasm="com.machineblocks.scad.renderer.wasm"
+  xmlns:core="org.blockml.bml.core">
+
+  <baseType>
+    core:ReadMe
+  </baseType>
+  <is>
+    Reading entry for the OpenSCAD WebAssembly renderer library
+  </is>
+  <documentation>
+    <![CDATA[
+    `@machineblocks/scad-renderer-wasm` implements `com.machineblocks.scad.renderer.ScadRenderer`
+    by running the official, unmodified OpenSCAD WebAssembly build in a Web Worker. It is one
+    interchangeable engine among others; consumers such as `ScadPreview` do not depend on it.
+
+    - `OpenScadWasmRenderer` — the engine and its options.
+    - `LicensingBoundary` — why this MIT package may drive the GPL runtime, and what hosts that
+      distribute the runtime must do.
+    - `HostingRequirements` — resource URLs, Content Security Policy, files and fonts.
+    ]]>
+  </documentation>
+  <references>
+    <see type="wasm:LicensingBoundary" relation="ReadFirst">
+      MIT package versus GPL OpenSCAD runtime.
+    </see>
+    <see type="wasm:HostingRequirements" relation="ReadNext">
+      Resource loading, CSP, files and fonts.
+    </see>
+  </references>
+</wasm:README>

@@ -1,0 +1,44 @@
+<rtype:Diagnostic xmlns="http://blockml.org/bml"
+  xmlns:rtype="com.machineblocks.scad.renderer.type"
+  xmlns:type="org.blockml.bml.type">
+
+  <baseType>
+    type:StructType
+  </baseType>
+  <is>
+    A structured message produced while rendering a model
+  </is>
+  <documentation>
+    <![CDATA[
+    A compiler or renderer message, derived from the engine's console output or produced by the
+    engine itself. When the message names a source location, `file` and `line` are filled in.
+    Engine-level problems (unknown parameter set, missing output, non-3D result) are `error`
+    diagnostics without a location.
+
+    OpenSCAD-based engines derive diagnostics as described in
+    `com.machineblocks.scad.renderer.OpenScadInvocation`.
+    ]]>
+  </documentation>
+  <properties>
+    <severity type="rtype:DiagnosticSeverity">
+      <documentation>
+        Severity of the message.
+      </documentation>
+    </severity>
+    <message type="type:Text">
+      <documentation>
+        Human-readable message without the severity prefix and location suffix.
+      </documentation>
+    </message>
+    <file type="type:Text">
+      <documentation>
+        Virtual filesystem path of the source file the message refers to. (optional)
+      </documentation>
+    </file>
+    <line type="type:Integer">
+      <documentation>
+        1-based line number in `file`. (optional)
+      </documentation>
+    </line>
+  </properties>
+</rtype:Diagnostic>

@@ -1,0 +1,75 @@
+<wasm:OpenScadWasmRenderer xmlns="http://blockml.org/bml"
+  xmlns:wasm="com.machineblocks.scad.renderer.wasm"
+  xmlns:renderer="com.machineblocks.scad.renderer"
+  xmlns:rtype="com.machineblocks.scad.renderer.type"
+  xmlns:type="org.blockml.bml.type">
+
+  <baseType>
+    renderer:ScadRenderer
+  </baseType>
+  <is>
+    A ScadRenderer that runs the official OpenSCAD WebAssembly build in a Web Worker
+  </is>
+  <documentation>
+    <![CDATA[
+    TS: `createOpenScadWasmRenderer(options)` from `@machineblocks/scad-renderer-wasm`.
+
+    ## Isolation
+
+    The OpenSCAD runtime (`openscad.js` + `openscad.wasm`) is **not part of this package**. The host
+    supplies the unmodified official build by URL (see `wasm:LicensingBoundary`). The engine
+    talks to it only like it would talk to the `openscad` command-line program, exactly as
+    described in `com.machineblocks.scad.renderer.OpenScadInvocation`:
+
+    - input: files written into a fresh in-memory filesystem, and command-line arguments,
+    - output: the exported geometry file, stdout/stderr lines, and the exit code.
+
+    ## Pipeline per render
+
+    1. On first use, the main thread fetches `scriptUrl` (text) and compiles `wasmUrl` into a
+       `WebAssembly.Module`. Both are cached per URL and shared by all renderer instances.
+    2. A dedicated module worker (one per renderer instance, created lazily) receives the
+       script text, the compiled module, and `baseFiles` once.
+    3. For each request the worker instantiates a fresh OpenSCAD runtime (a runtime cannot run
+       twice), writes `baseFiles` and the invocation's files, and runs the invocation's
+       arguments with the working directory `/`.
+    4. The worker parses the OFF output into a `MeshModel` and transfers it to the main thread
+       without copying.
+
+    ## Cancellation
+
+    The computation is synchronous inside the worker, so aborting a running request terminates
+    the worker. The next request creates a new worker, reusing the cached compiled module, so no
+    recompilation is needed.
+    ]]>
+  </documentation>
+  <properties>
+    <wasmUrl type="type:URL">
+      <documentation>
+        URL of the official, unmodified `openscad.wasm`. Required.
+      </documentation>
+    </wasmUrl>
+    <scriptUrl type="type:URL">
+      <documentation>
+        URL of the matching, unmodified Emscripten loader `openscad.js`. Required.
+      </documentation>
+    </scriptUrl>
+    <baseFiles type="rtype:ScadFile[]">
+      <documentation>
+        Files present in every render of this renderer (fonts, shared libraries). Sent to the
+        worker once. (optional)
+      </documentation>
+    </baseFiles>
+    <backend type="type:Text">
+      <value>manifold</value>
+      <documentation>
+        OpenSCAD geometry backend (`--backend`).
+      </documentation>
+    </backend>
+    <extraArgs type="type:Text[]">
+      <documentation>
+        Additional command-line arguments appended to every invocation. (optional)
+      </documentation>
+    </extraArgs>
+  </properties>
+</wasm:OpenScadWasmRenderer>

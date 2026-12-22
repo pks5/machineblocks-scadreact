@@ -1,0 +1,39 @@
+<react:README xmlns="http://blockml.org/bml"
+  xmlns:react="com.machineblocks.scad.react"
+  xmlns:core="org.blockml.bml.core">
+
+  <baseType>
+    core:ReadMe
+  </baseType>
+  <is>
+    Reading entry for the SCAD React components library
+  </is>
+  <documentation>
+    <![CDATA[
+    `@machineblocks/scad-react` provides reusable React components that display the result of
+    SCAD rendering inside any React application, including VS Code webviews. The hosting
+    application owns the user experience and chooses the engine; this library owns render
+    scheduling and the 3D visualization.
+
+    ## Components
+
+    - `ModelViewer` — displays a `MeshModel`; knows nothing about OpenSCAD or renderers.
+    - `ScadPreview` — drives any `com.machineblocks.scad.renderer.ScadRenderer` and shows its
+      results in a `ModelViewer`.
+
+    The package depends on `@machineblocks/scad-renderer` for the contract and re-exports its
+    public types for convenience. It does not depend on any engine; hosts install one, for
+    example `@machineblocks/scad-renderer-wasm`.
+
+    ## Out of scope
+
+    Editors, Customizer UI, preset management, file explorers, application workflows, BlockML-
+    or MachineBlocks-specific behaviour, VS Code extension code, iframes.
+    ]]>
+  </documentation>
+  <references>
+    <see type="react:HostingRequirements" relation="ReadNext">
+      Layout, WebGL contexts and styling constraints.
+    </see>
+  </references>
+</react:README>

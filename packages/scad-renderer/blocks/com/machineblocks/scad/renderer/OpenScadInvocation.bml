@@ -1,0 +1,60 @@
+<renderer:OpenScadInvocation xmlns="http://blockml.org/bml"
+  xmlns:renderer="com.machineblocks.scad.renderer"
+  xmlns:core="org.blockml.bml.core">
+
+  <baseType>
+    core:Documentation
+  </baseType>
+  <is>
+    How a RenderRequest maps to an OpenSCAD command line and its output to diagnostics
+  </is>
+  <summary>
+    Every engine that runs OpenSCAD itself (WebAssembly, native process) uses the same file
+    layout, arguments and output interpretation, so results are identical across engines.
+  </summary>
+  <documentation>
+    <![CDATA[
+    TS: `buildInvocation(request, { backend, extraArgs })`, `extractDiagnostics(log)` and
+    `toRenderResult(run)` from `@machineblocks/scad-renderer/cli`. Engines differ only in where
+    the files live (in-memory filesystem, temporary directory) and how the program is started.
+
+    ## Files
+
+    - Paths are normalized to absolute paths: relative paths resolve against `/`, `.` and `..`
+      segments are resolved, and `..` never leaves the root. Paths without a file name fail.
+    - `files` are written first, the main source last at `mainPath` (default `/main.scad`).
+    - Engine-internal files live under `/.scad-react/`: the preset file as
+      `/.scad-react/presets.json`, the output as `/.scad-react/output.off`.
+    - Engines map the virtual root to their own root directory; virtual paths in diagnostics
+      are reported unchanged.
+
+    ## Arguments
+
+    ```
+    <mainPath> -o /.scad-react/output.off --export-format=off --backend=<backend>
+      [-p /.scad-react/presets.json -P <presetName>]
+      [-D $preview=true]
+      [-D <name>=<value> ...]
+      [<extraArgs> ...]
+    ```
+
+    - The working directory is `/`.
+    - `defines` values are formatted as OpenSCAD literals: numbers, `true`/`false`, quoted
+      strings with escapes, nested vectors, `undef` for null. Names must be valid identifiers.
+    - `presetFile` must be a Customizer parameter file with a `parameterSets` object. A
+      `presetName` missing from it fails before OpenSCAD is started, listing the available
+      sets. `presetName` without `presetFile` fails.
+
+    ## Output and diagnostics
+
+    - OFF is used because it keeps per-face colors; vertex colors are sRGB.
+    - Console lines starting with `ERROR:` become `error`, `WARNING:` and `DEPRECATED:` become
+      `warning`, `TRACE:` becomes `info`. A location `in file <path>, line <n>` fills `file` and
+      `line`.
+    - "Current top level object is not a 3D object." and an empty top-level object are errors.
+    - A run fails with `RenderFailed` if any diagnostic is an error. Otherwise a non-zero exit
+      code, a missing output file or an empty mesh add a generic error and fail the run.
+    - A successful run returns the warnings and infos as `RenderResult.diagnostics`.
+    ]]>
+  </documentation>
+</renderer:OpenScadInvocation>

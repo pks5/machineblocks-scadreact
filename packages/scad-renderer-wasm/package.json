@@ -1,0 +1,40 @@
+{
+  "name": "@machineblocks/scad-renderer-wasm",
+  "version": "0.1.0",
+  "description": "SCAD renderer that runs the official OpenSCAD WebAssembly build in a Web Worker",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "dist",
+    "blocks",
+    "LICENSE",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json"
+  },
+  "blockml": {
+    "library": "./blocks/com/machineblocks/scad/renderer/wasm/Library.bml"
+  },
+  "dependencies": {
+    "@machineblocks/scad-renderer": "^0.1.0"
+  },
+  "peerDependencies": {
+    "@blockml/core": "^1.4.7"
+  },
+  "peerDependenciesMeta": {
+    "@blockml/core": {
+      "optional": true
+    }
+  }
+}

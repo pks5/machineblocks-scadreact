@@ -1,6 +1,5 @@
 {
   "name": "machineblocks-scad-workspace",
-  "version": "0.1.0",
   "private": true,
   "description": "Workspace for the @machineblocks/scad-* packages: OpenSCAD previews for React",
   "license": "MIT",
@@ -19,6 +18,11 @@
     "test": "vitest run",
     "validate": "blockml validate",
     "pack": "npm pack --workspaces --pack-destination .",
+    "vbump:major": "node scripts/vbump.mjs major",
+    "vbump:minor": "node scripts/vbump.mjs minor",
+    "vbump:patch": "node scripts/vbump.mjs patch",
+    "deps:set": "node scripts/deps-set.mjs",
+    "publish:packages": "bash scripts/publish-packages.sh",
     "dev": "vite --config demo/vite.config.ts",
     "demo:build": "vite build --config demo/vite.config.ts",
     "fetch-openscad": "node scripts/fetch-openscad.mjs"

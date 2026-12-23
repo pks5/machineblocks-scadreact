@@ -41,4 +41,8 @@ npm run typecheck
 npm run validate         # validates the BlockML model
 npm run build            # builds all packages into packages/*/dist
 npm run pack             # creates the package tarballs
+npm run vbump:patch      # bump all package and library versions (also :minor, :major)
+npm run deps:set -- core      # list or set @blockml/core across the workspace
+npm run deps:set -- toolchain # list or set @blockml/cli (and other @blockml/* toolchain deps)
+npm run publish:packages # publishes all packages to npm in dependency order
 ```

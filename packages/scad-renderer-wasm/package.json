@@ -1,6 +1,6 @@
 {
   "name": "@machineblocks/scad-renderer-wasm",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "SCAD renderer that runs the official OpenSCAD WebAssembly build in a Web Worker",
   "license": "MIT",
   "type": "module",
@@ -27,7 +27,7 @@
     "library": "./blocks/com/machineblocks/scad/renderer/wasm/Library.bml"
   },
   "dependencies": {
-    "@machineblocks/scad-renderer": "^0.1.0"
+    "@machineblocks/scad-renderer": "^0.1.1"
   },
   "peerDependencies": {
     "@blockml/core": "^1.4.7"

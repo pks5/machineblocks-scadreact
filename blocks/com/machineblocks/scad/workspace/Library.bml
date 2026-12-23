@@ -13,7 +13,7 @@
     The SCAD React monorepo workspace library catalog
   </is>
   <version>
-    0.1.0
+    0.1.1
   </version>
   <documentation>
     Catalog of the SCAD React workspace. Links the package libraries (workspace → packages only);

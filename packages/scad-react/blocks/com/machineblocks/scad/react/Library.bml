@@ -11,7 +11,7 @@
     The SCAD React components library catalog
   </is>
   <version>
-    0.1.1
+    0.1.2
   </version>
   <documentation>
     Library of `@machineblocks/scad-react`: React components that display meshes and render SCAD

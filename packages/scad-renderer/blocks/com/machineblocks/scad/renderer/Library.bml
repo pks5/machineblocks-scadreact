@@ -10,7 +10,7 @@
     The SCAD renderer contract library catalog
   </is>
   <version>
-    0.1.1
+    0.1.2
   </version>
   <documentation>
     Library of `@machineblocks/scad-renderer`: the engine-independent rendering contract, its

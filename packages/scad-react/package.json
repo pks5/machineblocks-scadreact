@@ -1,6 +1,6 @@
 {
   "name": "@machineblocks/scad-react",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "React components for previewing OpenSCAD models with any SCAD renderer",
   "license": "MIT",
   "type": "module",
@@ -27,7 +27,7 @@
     "library": "./blocks/com/machineblocks/scad/react/Library.bml"
   },
   "dependencies": {
-    "@machineblocks/scad-renderer": "^0.1.1"
+    "@machineblocks/scad-renderer": "^0.1.2"
   },
   "peerDependencies": {
     "@blockml/core": "^1.4.7",

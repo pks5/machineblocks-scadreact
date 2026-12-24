@@ -1,0 +1,45 @@
+<wasm:TODOS xmlns="http://blockml.org/bml"
+  xmlns:wasm="com.machineblocks.scad.renderer.wasm"
+  xmlns:bml="org.blockml.bml.annotation.BmlAnnotation"
+  xmlns:core="org.blockml.bml.core">
+
+  <baseType>
+    core:Todos
+  </baseType>
+  <is>
+    The open todos of the OpenSCAD WebAssembly renderer library
+  </is>
+  <documentation>
+    Concrete Todos block for `com.machineblocks.scad.renderer.wasm`. Library.bml points here via
+    the optional todos aggregation.
+  </documentation>
+  <references>
+    <see type="core:Todos" relation="Extends">
+      Base type for library todo lists.
+    </see>
+  </references>
+  <aggregations>
+    <todos override="true">
+      <composition>
+        <core:Todos.Todo bml:id="openScadPathOption">
+          <summary><![CDATA[Pass library search paths to OpenSCAD (OPENSCADPATH)]]></summary>
+          <description><![CDATA[The official build reads `OPENSCADPATH` from the Emscripten environment: setting `Module.ENV.OPENSCADPATH` in a `preRun` hook works (verified with 2025.03.25.wasm24456). `runOpenScad` does not offer it; only the built-in `/libraries` directory is searched.
+
+Target: set `OPENSCADPATH` from the invocation (see `com.machineblocks.scad.renderer.TODOS#libraryPathsInRequest`) in `runOpenScad`, without modifying the official build.]]></description>
+        </core:Todos.Todo>
+        <core:Todos.Todo bml:id="binaryOutput">
+          <summary><![CDATA[Read the OpenSCAD output as bytes for binary export formats]]></summary>
+          <description><![CDATA[`runOpenScad` reads the output with `FS.readFile(path, { encoding: 'utf8' })` and `RunOutcome.output` is a string; the worker always parses it with `parseOff`. Binary formats such as `binstl` would be corrupted.
+
+Target, together with `com.machineblocks.scad.renderer.TODOS#openScadExportFormat`: read with `FS.readFile(path)` (returns `Uint8Array`), type `output` as `string | Uint8Array`, transfer the bytes from the worker without copying, and parse OFF only for the display render.]]></description>
+        </core:Todos.Todo>
+        <core:Todos.Todo bml:id="officialBuildWithoutLib3mf">
+          <summary><![CDATA[Official WebAssembly build cannot export 3MF]]></summary>
+          <description><![CDATA[The official build 2025.03.25.wasm24456 is compiled without lib3mf: `--info` reports "lib3mf version: (not enabled)", 3MF export and import print "… was not enabled when building the application" and the export still exits with code 0. STL export (`asciistl`, `binstl`) works.
+
+Not fixable in this package without a modified build (see `wasm:LicensingBoundary`). Re-check with each new official release; until then 3MF comes from `com.machineblocks.scad.renderer.MeshExport`.]]></description>
+        </core:Todos.Todo>
+      </composition>
+    </todos>
+  </aggregations>
+</wasm:TODOS>

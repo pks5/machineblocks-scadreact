@@ -32,5 +32,10 @@
         <renderer:Library />
       </composition>
     </dependencies>
+    <todos override="true">
+      <composition>
+        <wasm:TODOS />
+      </composition>
+    </todos>
   </aggregations>
 </wasm:Library>

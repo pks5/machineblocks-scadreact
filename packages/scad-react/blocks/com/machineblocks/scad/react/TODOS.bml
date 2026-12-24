@@ -1,0 +1,33 @@
+<react:TODOS xmlns="http://blockml.org/bml"
+  xmlns:react="com.machineblocks.scad.react"
+  xmlns:bml="org.blockml.bml.annotation.BmlAnnotation"
+  xmlns:core="org.blockml.bml.core">
+
+  <baseType>
+    core:Todos
+  </baseType>
+  <is>
+    The open todos of the SCAD React components library
+  </is>
+  <documentation>
+    Concrete Todos block for `com.machineblocks.scad.react`. Library.bml points here via the
+    optional todos aggregation.
+  </documentation>
+  <references>
+    <see type="core:Todos" relation="Extends">
+      Base type for library todo lists.
+    </see>
+  </references>
+  <aggregations>
+    <todos override="true">
+      <composition>
+        <core:Todos.Todo bml:id="componentTests">
+          <summary><![CDATA[Automated tests for ModelViewer and ScadPreview, including getModel()]]></summary>
+          <description><![CDATA[Only `RenderScheduler` is unit-tested. `ModelViewerHandle.getModel()` and the documented `ScadPreview` behaviour (model kept across failures, `null` after clearing the source, ref forwarding) are covered by the type checker only, because the workspace has no DOM or WebGL test environment.
+
+Target: component tests with a DOM environment (for example jsdom or happy-dom) and a stubbed `ViewerScene`, so no WebGL context is needed.]]></description>
+        </core:Todos.Todo>
+      </composition>
+    </todos>
+  </aggregations>
+</react:TODOS>

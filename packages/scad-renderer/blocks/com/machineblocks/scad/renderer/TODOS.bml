@@ -1,0 +1,67 @@
+<renderer:TODOS xmlns="http://blockml.org/bml"
+  xmlns:renderer="com.machineblocks.scad.renderer"
+  xmlns:bml="org.blockml.bml.annotation.BmlAnnotation"
+  xmlns:core="org.blockml.bml.core">
+
+  <baseType>
+    core:Todos
+  </baseType>
+  <is>
+    The open todos of the SCAD renderer contract library
+  </is>
+  <documentation>
+    Concrete Todos block for `com.machineblocks.scad.renderer`. Library.bml points here via the
+    optional todos aggregation.
+  </documentation>
+  <references>
+    <see type="core:Todos" relation="Extends">
+      Base type for library todo lists.
+    </see>
+  </references>
+  <aggregations>
+    <todos override="true">
+      <composition>
+        <core:Todos.Todo bml:id="libraryPathsInRequest">
+          <summary><![CDATA[Let RenderRequest carry library search paths instead of a fixed /libraries]]></summary>
+          <description><![CDATA[`ScadFileCollector` places files found in `libraryPaths` below `libraryRoot` (default `/libraries`). This only resolves because the official OpenSCAD WebAssembly build searches `/libraries` by itself. `RenderRequest` has no field for library search paths, so a different `libraryRoot` cannot be used with any engine, and an engine running a native OpenSCAD has to know by convention that it must add the mapped `/libraries` directory to `OPENSCADPATH`.
+
+Target: an optional `RenderRequest.libraryPaths` (virtual directories), applied by `OpenScadInvocation` and passed by every engine as `OPENSCADPATH`. `CollectedScad` returns the virtual library roots it used so they can be passed on unchanged. Depends on `com.machineblocks.scad.renderer.wasm.TODOS#openScadPathOption`.]]></description>
+        </core:Todos.Todo>
+        <core:Todos.Todo bml:id="openScadExportFormat">
+          <summary><![CDATA[Optional export through OpenSCAD itself (RenderRequest.exportFormat)]]></summary>
+          <description><![CDATA[`buildInvocation` hard-codes `OUTPUT_PATH = /.scad-react/output.off` and `--export-format=off`; `OpenScadRun.model` and `toRenderResult` assume an OFF mesh. Exporting through OpenSCAD (for example `binstl`, `asciistl`, `3mf`) needs:
+
+- an export format parameter that selects `--export-format` and the output file extension,
+- an outcome that carries the raw output bytes in addition to, or instead of, a `MeshModel`,
+- detection of formats that are not compiled in: OpenSCAD prints "Export to 3MF format was not enabled when building the application." but exits with code 0 and writes an empty file, which `toRenderResult` would accept today.
+
+The current `MeshExport` (serializeStl / serialize3mf on the displayed `MeshModel`) does not need this. The engine side is `com.machineblocks.scad.renderer.wasm.TODOS#binaryOutput`.]]></description>
+        </core:Todos.Todo>
+        <core:Todos.Todo bml:id="caseInsensitivePaths">
+          <summary><![CDATA[Collector: same file under different spellings is read twice]]></summary>
+          <description><![CDATA[`collectScadFiles` keys files by their normalized real path, compared case-sensitively. On Windows and default macOS filesystems `c:/ws/a.scad` and `C:/ws/A.scad` are the same file but would be read and placed twice (VS Code `Uri.fsPath` uses lowercase drive letters, other sources uppercase). Drive-letter paths are also treated as absolute on every platform.
+
+Target: an optional path-identity option (for example a `canonicalize(path)` callback or a `caseInsensitive` flag) supplied by the host, which knows the filesystem semantics.]]></description>
+        </core:Todos.Todo>
+        <core:Todos.Todo bml:id="legacyFileReferences">
+          <summary><![CDATA[Collector: follow legacy dxf_* file arguments and decide on fonts]]></summary>
+          <description><![CDATA[`ScadFileCollector` follows `use`, `include`, `import` and `surface`. Not followed: the deprecated `dxf_linear_extrude(file = …)`, `dxf_rotate_extrude(file = …)`, `dxf_dim(file = …)` and `dxf_cross(file = …)`. Fonts referenced by `text(font = …)` are resolved by fontconfig, not by path, and are not collected; hosts supply them through `baseFiles` of the engine.
+
+Target: follow the `dxf_*` calls with the same argument rules as `import`, and document the font handling in `ScadFileCollector`.]]></description>
+        </core:Todos.Todo>
+        <core:Todos.Todo bml:id="compressed3mf">
+          <summary><![CDATA[3MF: optional Deflate compression]]></summary>
+          <description><![CDATA[`serialize3mf` writes the OPC package with the ZIP method Stored to keep the package free of runtime dependencies. 3MF XML compresses well (typically 3–5x); a model with 2504 triangles is 177 kB uncompressed.
+
+Target: optional compression, either through a small own Deflate encoder or an injected compressor (for example `CompressionStream('deflate-raw')`, which is asynchronous, or fflate supplied by the host), without adding a mandatory dependency.]]></description>
+        </core:Todos.Todo>
+        <core:Todos.Todo bml:id="slicerColorCheck">
+          <summary><![CDATA[3MF: verify that slicers apply the basematerials colors]]></summary>
+          <description><![CDATA[Geometry of the 3MF output was checked with lib3mf 2.5.0 (strict mode, manifold and oriented), OrcaSlicer 2.3.1 and Bambu Studio 02.07.01.57 (`--info`). The per-triangle `basematerials` colors were only verified with lib3mf; `--info` does not show whether OrcaSlicer, Bambu Studio or PrusaSlicer apply them on import.
+
+Target: open a colored export in the slicers' GUIs and, if they ignore `basematerials`, decide whether to offer `colorgroup` (3MF Core) or a slicer-specific color export as an option.]]></description>
+        </core:Todos.Todo>
+      </composition>
+    </todos>
+  </aggregations>
+</renderer:TODOS>

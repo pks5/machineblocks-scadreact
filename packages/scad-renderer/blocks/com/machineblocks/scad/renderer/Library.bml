@@ -32,5 +32,10 @@
         <blockml:Library />
       </composition>
     </dependencies>
+    <todos override="true">
+      <composition>
+        <renderer:TODOS />
+      </composition>
+    </todos>
   </aggregations>
 </renderer:Library>

@@ -32,5 +32,10 @@
         <renderer:Library />
       </composition>
     </dependencies>
+    <todos override="true">
+      <composition>
+        <react:TODOS />
+      </composition>
+    </todos>
   </aggregations>
 </react:Library>

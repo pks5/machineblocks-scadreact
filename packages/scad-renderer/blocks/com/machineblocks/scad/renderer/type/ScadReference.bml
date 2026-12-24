@@ -1,0 +1,42 @@
+<rtype:ScadReference xmlns="http://blockml.org/bml"
+  xmlns:rtype="com.machineblocks.scad.renderer.type"
+  xmlns:type="org.blockml.bml.type">
+
+  <baseType>
+    type:StructType
+  </baseType>
+  <is>
+    A file reference found in SCAD source
+  </is>
+  <documentation>
+    <![CDATA[
+    One `use <…>`, `include <…>`, `import(…)` or `surface(…)` reference, located in the real
+    file that contains it. Used by `ScadFileCollector` to report references it could not
+    follow.
+    ]]>
+  </documentation>
+  <properties>
+    <from type="type:Text">
+      <documentation>
+        Real (host) path of the file containing the reference, with `/` separators.
+      </documentation>
+    </from>
+    <line type="type:Integer">
+      <documentation>
+        1-based line of the referenced path (or argument expression) in `from`.
+      </documentation>
+    </line>
+    <column type="type:Integer">
+      <documentation>
+        1-based column of the referenced path (or argument expression) in `from`, counted in
+        UTF-16 code units.
+      </documentation>
+    </column>
+    <reference type="type:Text">
+      <documentation>
+        The referenced path as written (string escapes decoded). For a non-literal argument,
+        the source text of the expression.
+      </documentation>
+    </reference>
+  </properties>
+</rtype:ScadReference>

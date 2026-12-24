@@ -1,0 +1,33 @@
+<rtype:UnresolvedReason xmlns="http://blockml.org/bml"
+  xmlns:rtype="com.machineblocks.scad.renderer.type"
+  xmlns:type="org.blockml.bml.type">
+
+  <baseType>
+    type:EnumType
+  </baseType>
+  <is>
+    Why a SCAD file reference could not be followed
+  </is>
+  <documentation>
+    <![CDATA[
+    Reason of an `UnresolvedScadReference`. TS: `'dynamic' | 'malformed' | 'unmappable'`.
+
+    - `dynamic` — the file argument of `import`/`surface` is not a string literal, so the
+      file is only known when OpenSCAD evaluates it.
+    - `malformed` — the reference is syntactically incomplete, for example `use <` without a
+      closing `>` on the same line, or `import()` without a file argument.
+    - `unmappable` — the file was found, but the reference cannot resolve to it inside the
+      virtual filesystem, for example an absolute path, or a relative path that crosses
+      between the project tree and a library tree.
+    ]]>
+  </documentation>
+  <aggregations>
+    <values override="true">
+      <composition>
+        <rtype:UnresolvedReason bml:id="dynamic" xmlns:bml="org.blockml.bml.annotation.BmlAnnotation" />
+        <rtype:UnresolvedReason bml:id="malformed" xmlns:bml="org.blockml.bml.annotation.BmlAnnotation" />
+        <rtype:UnresolvedReason bml:id="unmappable" xmlns:bml="org.blockml.bml.annotation.BmlAnnotation" />
+      </composition>
+    </values>
+  </aggregations>
+</rtype:UnresolvedReason>

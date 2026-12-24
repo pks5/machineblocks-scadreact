@@ -17,11 +17,16 @@
 
     - `ScadRenderer` — the interchangeable engine contract.
     - `type.*` — value types: `RenderRequest`, `RenderResult`, `ScadFile`, `MeshModel`,
-      `Diagnostic`, `DiagnosticSeverity`, `LogEntry`.
+      `Diagnostic`, `DiagnosticSeverity`, `LogEntry`, and the inputs and results of the
+      utilities below.
     - `exception.*` — `RenderFailed`, `RenderAborted`.
     - `OpenScadInvocation` — how a `RenderRequest` maps to an OpenSCAD command line and how its
       console output maps to diagnostics. Shared by every engine that runs OpenSCAD itself
       (TS subpath `@machineblocks/scad-renderer/cli`).
+    - `ScadFileCollector` — gathers an entry file and everything it uses (`use`, `include`,
+      `import`, `surface`) into `RenderRequest.files`, and maps diagnostics back to real
+      files. Runs where the files are, for example in a VS Code extension host.
+    - `MeshExport` — writes a `MeshModel` as STL or 3MF.
 
     TS also provides `parseOff` and `parseStl` to turn standard mesh files into a `MeshModel`.
 
@@ -39,6 +44,12 @@
     </see>
     <see type="renderer:OpenScadInvocation" relation="ReadNext">
       OpenSCAD command-line semantics shared by OpenSCAD engines.
+    </see>
+    <see type="renderer:ScadFileCollector" relation="SeeAlso">
+      Collecting the files a SCAD entry file uses.
+    </see>
+    <see type="renderer:MeshExport" relation="SeeAlso">
+      STL and 3MF export of a MeshModel.
     </see>
   </references>
 </renderer:README>

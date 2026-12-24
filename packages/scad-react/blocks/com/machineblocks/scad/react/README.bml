@@ -22,8 +22,15 @@
       results in a `ModelViewer`.
 
     The package depends on `@machineblocks/scad-renderer` for the contract and re-exports its
-    public types for convenience. It does not depend on any engine; hosts install one, for
-    example `@machineblocks/scad-renderer-wasm`.
+    public types for convenience, together with the functions a webview needs: the mesh
+    parsers `parseOff`/`parseStl` and the serializers of
+    `com.machineblocks.scad.renderer.MeshExport` (`serializeStl`, `serialize3mf`). It does not
+    depend on any engine; hosts install one, for example `@machineblocks/scad-renderer-wasm`.
+
+    `com.machineblocks.scad.renderer.ScadFileCollector` is deliberately not re-exported: it
+    needs file access, which a webview does not have. It belongs where the files are (for
+    example a VS Code extension host), which imports it from `@machineblocks/scad-renderer`
+    and sends the collected files to the webview.
 
     ## Out of scope
 

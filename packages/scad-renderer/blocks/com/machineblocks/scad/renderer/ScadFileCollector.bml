@@ -1,0 +1,126 @@
+<renderer:ScadFileCollector xmlns="http://blockml.org/bml"
+  xmlns:renderer="com.machineblocks.scad.renderer"
+  xmlns:rtype="com.machineblocks.scad.renderer.type"
+  xmlns:core="org.blockml.bml.core"
+  xmlns:cap="org.blockml.bml.capability"
+  xmlns:type="org.blockml.bml.type">
+
+  <baseType>
+    core:Block
+  </baseType>
+  <is>
+    The utility that gathers a SCAD file and every file it uses into a virtual filesystem
+  </is>
+  <isnot>
+    A filesystem, a SCAD parser or evaluator, or part of any engine
+  </isnot>
+  <summary>
+    Engines never read files the host did not supply. The collector follows `use`, `include`,
+    `import` and `surface` references from an entry file, reads each file once through a
+    host-supplied function, and lays all files out so that they resolve in the virtual
+    filesystem exactly as on disk.
+  </summary>
+  <documentation>
+    <![CDATA[
+    TS: `collectScadFiles`, `toRealPath` and `mapDiagnosticPaths` from
+    `@machineblocks/scad-renderer`. Environment-neutral: no DOM and no Node.js APIs; file
+    access is supplied by the caller, so it runs in a VS Code extension host, Node.js, a
+    browser or a worker.
+
+    ## Real paths
+
+    - The entry path and `libraryPaths` must be absolute: POSIX (`/…`), Windows drive
+      (`C:\…`, `C:/…`) or UNC (`\\server\share\…`). Otherwise the call fails with a
+      `TypeError`.
+    - `\` is treated as a separator. Paths passed to `readFile`, `realPaths` values and
+      `ScadReference.from` are normalized absolute paths with `/` separators.
+    - `readFile` is called at most once per real path, including probes of search locations.
+      It returns `undefined` for a file that does not exist; a rejection fails the call.
+    - A missing entry file fails the call with an `Error`.
+
+    ## Recognized references
+
+    The source is scanned with OpenSCAD's lexical rules: line comments (`//`), block comments
+    (`/* */`) and string literals (with `\` escapes) are skipped.
+
+    - `use <path>` and `include <path>`: the keyword starts a token, optional whitespace
+      follows, then `<`. The path extends to the next `>` on the same line.
+    - `import(…)` and `surface(…)`: the name starts a token and is followed by `(`; a
+      preceding `module` or `function` keyword (a definition) is ignored. The file argument
+      is the argument named `file`, or else the first positional argument. Only a single
+      string literal is followed; any other expression is reported as `dynamic`.
+    - `use`/`include` targets are SCAD files: they are decoded as UTF-8 text if `readFile`
+      returns bytes, and scanned recursively. `import`/`surface` targets keep the content
+      returned by `readFile` (binary or text: STL, 3MF, OFF, SVG, DXF, DAT, PNG, JSON…) and
+      are not scanned.
+
+    ## Search order (as in OpenSCAD)
+
+    - Absolute references are used as they are.
+    - `use`/`include`: the directory of the including file, then each of `libraryPaths` in
+      order.
+    - `import`/`surface`: the directory of the file containing the call, then the directory
+      of the entry file (OpenSCAD's document root fallback).
+    - Every file is collected once, keyed by its normalized real path, so cycles and repeated
+      inclusions terminate. Files that are not referenced are never read.
+    - Files are processed breadth-first, references in source order; results are
+      deterministic.
+
+    ## Virtual layout
+
+    - A file inside one of `libraryPaths` (the first that contains it) is placed at
+      `libraryRoot` + its path relative to that library directory. All library directories
+      share `libraryRoot`, as OpenSCAD searches them like one merged directory.
+    - All other files form the project tree: their deepest common directory is mapped to
+      `projectRoot`, so the relative arrangement of all project files is preserved and
+      references such as `../../node_modules/…` keep resolving without `..` leaving the
+      root.
+    - After layout, every followed reference is resolved again inside the virtual filesystem
+      with the same search rules, using `libraryRoot` as the only library directory. A
+      reference that would not reach the same file is reported as `unmappable` (for example
+      absolute references, or relative references between the project tree and a library
+      tree). A library file whose virtual path is already taken by another file is not added
+      and its references are `unmappable`.
+    - `libraryRoot` must be on the engine's library search path. The official OpenSCAD
+      WebAssembly build searches `/libraries` (the default) by itself; an engine running a
+      native OpenSCAD maps it below its root directory and adds that directory to
+      `OPENSCADPATH`.
+
+    ## Limits
+
+    Files count against `maxFiles` and `maxBytes` (text as UTF-8) in processing order,
+    starting with the entry file, which is always included. The first further file that
+    would exceed a limit is not added, collection stops (remaining references are not
+    examined) and `limitExceeded` names the limit and the reference.
+
+    ## Mapping diagnostics back
+
+    OpenSCAD reports locations with the virtual path it constructed, which may contain `.` and
+    `..` segments (for example `/project/a/b/../../lib/x.scad`). `toRealPath` normalizes such a
+    path before looking it up in `realPaths`; `mapDiagnosticPaths` applies it to the `file` of
+    each diagnostic and leaves diagnostics with unknown files unchanged.
+    ]]>
+  </documentation>
+  <capabilities>
+    <collect type="cap:Transformation" inputType="type:Text" outputType="rtype:CollectedScad">
+      <documentation>
+        Collects the entry file at the given real path and every file it uses. TS:
+        `collectScadFiles(entryPath, readFile, options?: CollectScadOptions):
+        Promise&lt;CollectedScad&gt;` with
+        `readFile(path: string): Promise&lt;string | Uint8Array | undefined&gt;`.
+      </documentation>
+    </collect>
+    <toRealPath type="cap:Transformation" inputType="type:Text" outputType="type:Text">
+      <documentation>
+        Real path of a virtual path reported by an engine, or none if the file was not
+        collected. TS: `toRealPath(collected, virtualPath): string | undefined`.
+      </documentation>
+    </toRealPath>
+    <mapDiagnosticPaths type="cap:Transformation" inputType="rtype:Diagnostic[]" outputType="rtype:Diagnostic[]">
+      <documentation>
+        Copies of the diagnostics with virtual `file` paths replaced by real paths. TS:
+        `mapDiagnosticPaths(diagnostics, collected): Diagnostic[]`.
+      </documentation>
+    </mapDiagnosticPaths>
+  </capabilities>
+</renderer:ScadFileCollector>

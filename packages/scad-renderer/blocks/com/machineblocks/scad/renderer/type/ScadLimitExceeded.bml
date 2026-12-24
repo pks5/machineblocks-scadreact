@@ -1,0 +1,32 @@
+<rtype:ScadLimitExceeded xmlns="http://blockml.org/bml"
+  xmlns:rtype="com.machineblocks.scad.renderer.type"
+  xmlns:type="org.blockml.bml.type">
+
+  <baseType>
+    type:StructType
+  </baseType>
+  <is>
+    A collection limit that stopped dependency collection
+  </is>
+  <documentation>
+    Reported by `ScadFileCollector` when adding a file would exceed `maxFiles` or `maxBytes`.
+    The file is not added and collection stops; the result contains the files collected so far.
+  </documentation>
+  <properties>
+    <limit type="type:Text">
+      <documentation>
+        The exceeded option. TS: `'maxFiles' | 'maxBytes'`.
+      </documentation>
+    </limit>
+    <max type="type:Integer">
+      <documentation>
+        The configured value of the exceeded option.
+      </documentation>
+    </max>
+    <reference type="rtype:ScadReference">
+      <documentation>
+        The reference whose file would have exceeded the limit.
+      </documentation>
+    </reference>
+  </properties>
+</rtype:ScadLimitExceeded>

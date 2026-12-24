@@ -67,6 +67,40 @@ requirements; for the WebAssembly engine see
 - Precedence follows OpenSCAD: a value from the selected parameter set wins over a `defines` entry
   for the same variable; `defines` override the source's own assignments.
 
+### Dependencies and export
+
+The webview has no file access, so the files a model uses are collected where they are, for
+example in a VS Code extension host, with `collectScadFiles` from
+[`@machineblocks/scad-renderer`](../scad-renderer#dependencies-and-export). Its result fits the
+props directly. For download, `getModel()` on the ref returns the model currently displayed, and
+`serializeStl` / `serialize3mf` turn it into bytes:
+
+```tsx
+import { useRef } from 'react';
+import { ScadPreview, serialize3mf, type ModelViewerHandle } from '@machineblocks/scad-react';
+
+// Extension host: const collected = await collectScadFiles(entryPath, readFile); → post to webview
+function Preview({ collected }: { collected: CollectedScad }) {
+  const preview = useRef<ModelViewerHandle>(null);
+  const download = () => {
+    const model = preview.current?.getModel();
+    if (model) saveBytes('model.3mf', serialize3mf(model, { title: 'Model' })); // host-provided
+  };
+  return (
+    <>
+      <ScadPreview ref={preview} renderer={createRenderer}
+        mainPath={collected.mainPath} source={collected.source} files={collected.files} />
+      <button onClick={download}>Download 3MF</button>
+    </>
+  );
+}
+```
+
+`getModel()` returns the model of the last successful render. It stays the same when a later
+render fails and becomes `null` when the source is cleared. Do not modify the returned model or
+transfer its buffers, because the view still uses them. `collectScadFiles` is not re-exported:
+it needs file access, which a webview does not have.
+
 ## API
 
 ### `ScadPreview`
@@ -87,7 +121,7 @@ Accepts all fields of `RenderRequest` as props, plus:
 Inputs are compared by value, so passing new but equal objects does not re-render. At most one
 render runs per preview; inputs that change meanwhile are coalesced and only the newest is rendered
 next. Results are displayed in request order, so an outdated result never replaces a newer one.
-The ref exposes `ModelViewerHandle`.
+The ref exposes `ModelViewerHandle` (`resetCamera()`, `getModel()`).
 
 ### `ModelViewer`
 
@@ -100,8 +134,10 @@ Displays a `MeshModel` with orbit controls (Z up). Independent of OpenSCAD and o
 | `background` | CSS color; transparent when omitted. |
 | `preserveCamera` | Keep the camera when the model changes. Default `true`; the first model is always framed. |
 
-The ref handle provides `resetCamera()`. `parseOff` and `parseStl` (re-exported from
-`@machineblocks/scad-renderer`) turn OFF and STL files into a `MeshModel`.
+The ref handle provides `resetCamera()` and `getModel()` (the model currently displayed).
+`parseOff` and `parseStl` (re-exported from `@machineblocks/scad-renderer`) turn OFF and STL
+files into a `MeshModel`; `serializeStl` and `serialize3mf` (also re-exported) write a
+`MeshModel` as STL or 3MF bytes.
 
 The contract types (`RenderRequest`, `RenderResult`, `MeshModel`, `ScadRenderer`, …) and
 `ScadRenderError` / `isAbortError` are re-exported for convenience.

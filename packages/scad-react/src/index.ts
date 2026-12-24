@@ -10,7 +10,10 @@ export type {
   ScadPresetFile,
   ScadRenderer,
   ScadValue,
+  Serialize3mfOptions,
+  SerializeStlOptions,
+  ThreeMfMetadataName,
 } from '@machineblocks/scad-renderer';
-export { ScadRenderError, isAbortError, parseOff, parseStl } from '@machineblocks/scad-renderer';
+export { ScadRenderError, isAbortError, parseOff, parseStl, serialize3mf, serializeStl } from '@machineblocks/scad-renderer';
 export { ModelViewer, type ModelViewerHandle, type ModelViewerProps } from './viewer/ModelViewer';
 export { ScadPreview, type ScadPreviewProps, type ScadPreviewStatus } from './preview/ScadPreview';

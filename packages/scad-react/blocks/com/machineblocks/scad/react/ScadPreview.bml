@@ -41,7 +41,15 @@
     - Unmounting or replacing the renderer aborts the running render.
     - On failure, the last successful model stays visible; the error is reported via
       `onError`. Aborts are not errors.
+    - An empty source clears the view without a model callback (only `onStatusChange('idle')`).
     - The viewer camera is preserved across model updates.
+
+    ## Displayed model
+
+    The component ref is the inner `ModelViewer`'s `ModelViewerHandle`. Its `getModel()`
+    returns the model currently displayed: the model of the last `onRenderComplete`, kept
+    across later failures, and `null` after the source was cleared. Hosts that export the
+    displayed model use it instead of tracking callbacks.
 
     ## Presentation
 

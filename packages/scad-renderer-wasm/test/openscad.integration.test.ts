@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { parseOff, type RenderRequest, type ScadFile } from '@machineblocks/scad-renderer';
+import { collectScadFiles, mapDiagnosticPaths, parseOff, serializeStl, type RenderRequest, type ScadFile } from '@machineblocks/scad-renderer';
 import { buildInvocation, extractDiagnostics } from '@machineblocks/scad-renderer/cli';
 import { runOpenScad, type OpenScadFactory } from '../src/runOpenScad';
 
@@ -90,5 +90,34 @@ describe.skipIf(!available)('OpenSCAD WASM runtime (run `npm run fetch-openscad`
     const baseFiles = [{ path: '/libraries/shapes.scad', content: 'module box() cube(2);' }];
     const result = await render({ source: 'use </libraries/shapes.scad>\nbox();' }, baseFiles);
     expect(bounds(result.model!.positions)).toEqual([2, 2, 2]);
+  });
+
+  it('renders collected files, including library files, and maps diagnostics back', async () => {
+    const stl = serializeStl({ positions: new Float32Array([0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 4, 4, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 4, 4, 0, 0, 0, 4, 0, 0, 0, 4]) });
+    const disk: Record<string, string | Uint8Array> = {
+      '/ws/models/a/main.scad': 'use <../../node_modules/core/block.scad>\nuse <bolts.scad>\nblock(); bolt();\n',
+      '/ws/node_modules/core/block.scad': 'include <parts/size.scad>\nmodule block() { warn(); cube(SIZE); translate([20, 0, 0]) import("../meshes/tetra.stl"); }\n',
+      '/ws/node_modules/core/parts/size.scad': 'SIZE = 3;\nmodule warn() echo(undefined_variable);\n',
+      '/ws/node_modules/meshes/tetra.stl': stl,
+      '/opt/openscad-libs/bolts.scad': 'module bolt() translate([0, 10, 0]) cube([1, 1, 5]);\n',
+    };
+    const collected = await collectScadFiles('/ws/models/a/main.scad', async (path) => disk[path], { libraryPaths: ['/opt/openscad-libs'] });
+    expect(collected.missing).toEqual([]);
+    expect(collected.unresolved).toEqual([]);
+
+    const result = await render({ source: collected.source, mainPath: collected.mainPath, files: collected.files });
+    expect(result.exitCode).toBe(0);
+    expect(bounds(result.model!.positions)).toEqual([24, 11, 5]);
+    const warning = result.diagnostics.find((d) => d.message.includes('undefined_variable'))!;
+    expect(mapDiagnosticPaths([warning], collected)[0]).toMatchObject({ file: '/ws/node_modules/core/parts/size.scad', line: 2 });
+  });
+
+  it('reads STL written by serializeStl', async () => {
+    const cube = (await render({ source: 'cube([1, 2, 3]);' })).model!;
+    for (const format of ['binary', 'ascii'] as const) {
+      const result = await render({ source: 'import("cube.stl");', mainPath: '/m.scad', files: [{ path: '/cube.stl', content: serializeStl(cube, { format }) }] });
+      expect(result.diagnostics.filter((d) => d.severity !== 'info')).toEqual([]);
+      expect(bounds(result.model!.positions)).toEqual([1, 2, 3]);
+    }
   });
 });

@@ -14,8 +14,9 @@
   </version>
   <documentation>
     Library of `@machineblocks/scad-renderer`: the engine-independent rendering contract, its
-    value types and exceptions, mesh parsers, and the OpenSCAD command-line semantics shared by
-    all OpenSCAD-based engines. Has no dependency on React, three.js or any engine.
+    value types and exceptions, mesh parsers and serializers, SCAD dependency collection, and
+    the OpenSCAD command-line semantics shared by all OpenSCAD-based engines. Has no
+    dependency on React, three.js or any engine.
 
     Membership is the nearest Library.bml at the same package level or above; search stops one
     level below the source folder.

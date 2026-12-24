@@ -1,0 +1,63 @@
+<rtype:CollectedScad xmlns="http://blockml.org/bml"
+  xmlns:rtype="com.machineblocks.scad.renderer.type"
+  xmlns:type="org.blockml.bml.type">
+
+  <baseType>
+    type:StructType
+  </baseType>
+  <is>
+    A SCAD entry file with all files it uses, laid out in the virtual filesystem
+  </is>
+  <documentation>
+    <![CDATA[
+    Result of `ScadFileCollector.collect`. `mainPath`, `source` and `files` fit directly into a
+    `RenderRequest`:
+
+    ```ts
+    renderer.render({ mainPath: collected.mainPath, source: collected.source, files: collected.files });
+    ```
+
+    All virtual paths are absolute and normalized, so `normalizePath` leaves them unchanged.
+    The result is structured-cloneable.
+    ]]>
+  </documentation>
+  <properties>
+    <mainPath type="type:Text">
+      <documentation>
+        Virtual path of the entry file.
+      </documentation>
+    </mainPath>
+    <source type="type:Text">
+      <documentation>
+        Text of the entry file.
+      </documentation>
+    </source>
+    <files type="rtype:ScadFile[]">
+      <documentation>
+        All other collected files with virtual paths, sorted by path. Files that are used and
+        imported keep the content returned by `readFile`; `use`/`include` targets are text.
+      </documentation>
+    </files>
+    <realPaths type="type:Text">
+      <documentation>
+        Real path of every collected file by virtual path, including `mainPath`. TS:
+        `Record&lt;string, string&gt;`.
+      </documentation>
+    </realPaths>
+    <missing type="rtype:ScadReference[]">
+      <documentation>
+        Literal references whose file exists in none of the searched locations.
+      </documentation>
+    </missing>
+    <unresolved type="rtype:UnresolvedScadReference[]">
+      <documentation>
+        References that could not be followed for another reason.
+      </documentation>
+    </unresolved>
+    <limitExceeded type="rtype:ScadLimitExceeded">
+      <documentation>
+        Set when a limit stopped collection; `files` is then incomplete. (optional)
+      </documentation>
+    </limitExceeded>
+  </properties>
+</rtype:CollectedScad>

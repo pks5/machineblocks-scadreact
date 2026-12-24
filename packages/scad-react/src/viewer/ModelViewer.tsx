@@ -19,6 +19,8 @@ export interface ModelViewerProps {
 export interface ModelViewerHandle {
   /** Frames the current model from the default view direction. */
   resetCamera(): void;
+  /** The model currently displayed. Shared with the view: do not modify it or transfer its buffers. */
+  getModel(): MeshModel | null;
 }
 
 const containerStyle: CSSProperties = { position: 'relative', width: '100%', height: '100%', overflow: 'hidden' };
@@ -32,6 +34,7 @@ export const ModelViewer = forwardRef<ModelViewerHandle, ModelViewerProps>(funct
   const sceneRef = useRef<ViewerScene | null>(null);
   const preserveCameraRef = useRef(preserveCamera);
   preserveCameraRef.current = preserveCamera;
+  const modelRef = useRef<MeshModel | null>(null);
 
   // Declared first so the scene exists when the effects below run on mount.
   useEffect(() => {
@@ -44,6 +47,7 @@ export const ModelViewer = forwardRef<ModelViewerHandle, ModelViewerProps>(funct
   }, []);
 
   useEffect(() => {
+    modelRef.current = model ?? null;
     sceneRef.current?.setModel(model, preserveCameraRef.current);
   }, [model]);
 
@@ -55,7 +59,7 @@ export const ModelViewer = forwardRef<ModelViewerHandle, ModelViewerProps>(funct
     sceneRef.current?.setBackground(background);
   }, [background]);
 
-  useImperativeHandle(ref, () => ({ resetCamera: () => sceneRef.current?.frame() }), []);
+  useImperativeHandle(ref, () => ({ resetCamera: () => sceneRef.current?.frame(), getModel: () => modelRef.current }), []);
 
   return (
     <div className={className} style={{ ...containerStyle, ...style }}>

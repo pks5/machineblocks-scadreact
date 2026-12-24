@@ -73,5 +73,13 @@
         Frames the current model. TS: method on the component ref (`ModelViewerHandle`).
       </documentation>
     </resetCamera>
+    <getModel type="cap:Outbound" outputType="rtype:MeshModel">
+      <documentation>
+        The model currently displayed (the `model` prop of the last commit), or none. Lets a
+        host export exactly what the user sees. The returned object is shared with the view:
+        callers must not modify it or transfer its buffers. TS:
+        `getModel(): MeshModel | null` on `ModelViewerHandle`.
+      </documentation>
+    </getModel>
   </capabilities>
 </react:ModelViewer>

@@ -1,0 +1,21 @@
+<rtype:UnresolvedScadReference xmlns="http://blockml.org/bml"
+  xmlns:rtype="com.machineblocks.scad.renderer.type">
+
+  <baseType>
+    rtype:ScadReference
+  </baseType>
+  <is>
+    A SCAD file reference that could not be followed
+  </is>
+  <documentation>
+    A reference reported by `ScadFileCollector` because it is not a literal, is malformed, or
+    cannot be reproduced in the virtual filesystem.
+  </documentation>
+  <properties>
+    <reason type="rtype:UnresolvedReason">
+      <documentation>
+        Why the reference could not be followed.
+      </documentation>
+    </reason>
+  </properties>
+</rtype:UnresolvedScadReference>

@@ -1,0 +1,48 @@
+<rtype:CollectScadOptions xmlns="http://blockml.org/bml"
+  xmlns:rtype="com.machineblocks.scad.renderer.type"
+  xmlns:type="org.blockml.bml.type">
+
+  <baseType>
+    type:StructType
+  </baseType>
+  <is>
+    Options of SCAD dependency collection
+  </is>
+  <documentation>
+    Options of `ScadFileCollector.collect`. All paths are real (host) absolute paths.
+  </documentation>
+  <properties>
+    <libraryPaths type="type:Text[]">
+      <documentation>
+        Library directories searched after the including file's directory, in order (the
+        equivalent of `OPENSCADPATH`). (optional)
+      </documentation>
+    </libraryPaths>
+    <maxFiles type="type:Integer">
+      <value>1000</value>
+      <documentation>
+        Maximum number of collected files, including the entry file.
+      </documentation>
+    </maxFiles>
+    <maxBytes type="type:Integer">
+      <value>67108864</value>
+      <documentation>
+        Maximum total size of all collected files in bytes (text counted as UTF-8), including
+        the entry file. Default: 64 MiB.
+      </documentation>
+    </maxBytes>
+    <projectRoot type="type:Text">
+      <value>/project</value>
+      <documentation>
+        Virtual directory that receives the project tree.
+      </documentation>
+    </projectRoot>
+    <libraryRoot type="type:Text">
+      <value>/libraries</value>
+      <documentation>
+        Virtual directory that receives the files found in `libraryPaths`. Must be on the
+        engine's library search path (see `ScadFileCollector`).
+      </documentation>
+    </libraryRoot>
+  </properties>
+</rtype:CollectScadOptions>
